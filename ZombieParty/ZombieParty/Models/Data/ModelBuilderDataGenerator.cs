@@ -34,7 +34,7 @@ namespace ZombieParty.Data
                 new Zombie { Id = 17, Point = 4, Force = 20, ShortDesc = "La fêtarde du samedi soir qui cherche les fêtes et les bars en vogue", Name = "Mathilde", Image = "Mathilde.png", ZombieTypeId = 3 }
             );
 
-
+            #endregion
             #region ZombieType
             builder.Entity<ZombieType>().HasData(
                 new ZombieType { Id = 1, Point = 2, TypeName = "Contact" },
