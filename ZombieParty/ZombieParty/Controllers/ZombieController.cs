@@ -125,6 +125,39 @@ namespace ZombieParty.Controllers
             //Si le modèle est valide le zombie est ajouté et nous sommes redirigé vers index.
             if (ModelState.IsValid)
             {
+                // NOUVEAU : Gestion des images
+
+                // Récupérer le chemin de wwwroot et permet de trouver l'emplacement du dossier wwwroot sur ton ordinateur.
+                string webRootPath = _webHostEnvironment.WebRootPath;
+
+                // Récupérer les fichiers envoyés
+                var files = HttpContext.Request.Form.Files;
+
+                // Vérifier si un fichier a été sélectionné
+                if (files.Count > 0)
+                {
+                    // Générer un nom unique
+                    string fileName = Guid.NewGuid().ToString();
+
+                    // Construire le chemin de destination
+                    var uploads = Path.Combine(
+                        webRootPath, AppConstants.ImagePathZombiesCtrl);
+
+                    // Récupérer l'extension du fichier
+                    var extension = Path.GetExtension(files[0].FileName);
+
+                    // Enregistrer le fichier dans wwwroot
+                    using (var filesStreams = new FileStream(
+                        Path.Combine(uploads, fileName + extension),
+                        FileMode.Create))
+                    {
+                        files[0].CopyTo(filesStreams);
+                    }
+
+                    // Attribuer le nom de l'image au zombie
+                    zombieVM.Zombie.Image = fileName + extension;
+                }
+
                 await _baseDonnees.Zombies.AddAsync(zombieVM.Zombie);
                 await _baseDonnees.SaveChangesAsync();
 
@@ -132,6 +165,8 @@ namespace ZombieParty.Controllers
                 TempData[AppConstants.Success] = $"Zombie {zombieVM.Zombie.Name} added"; //Le $ devant la chaîne permet d'insérer la valeur d'une variable dans un texte.
 
                 return this.RedirectToAction("Index");
+
+
             }
             zombieVM.ZombieTypeSelectList = _baseDonnees.ZombieTypes.Select(t => new SelectListItem
             {
