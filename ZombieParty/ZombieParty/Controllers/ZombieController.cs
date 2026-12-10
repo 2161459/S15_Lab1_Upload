@@ -10,12 +10,26 @@ namespace ZombieParty.Controllers
 {
     public class ZombieController : Controller
     {
-        private ZombiePartyDbContext _baseDonnees { get; set; }
+        //private ZombiePartyDbContext _baseDonnees { get; set; }
 
-        public ZombieController(ZombiePartyDbContext baseDonnees)
+        //public ZombieController(ZombiePartyDbContext baseDonnees)
+        //{
+        //    _baseDonnees = baseDonnees;
+        //}
+        private readonly ZombiePartyDbContext _baseDonnees; //Déclare une variable qui permet d'accéder aux informations sur l'environnement de l'application.
+
+        private readonly IWebHostEnvironment _webHostEnvironment; //Demande à ASP.NET Core de fournir ce service au constructeur.
+
+        public ZombieController(
+            ZombiePartyDbContext baseDonnees,
+            IWebHostEnvironment webHostEnvironment)
         {
             _baseDonnees = baseDonnees;
+
+            _webHostEnvironment = webHostEnvironment; //Enregistre le service reçu dans la variable du contrôleur. C'est ce qu'on appelle l'injection de dépendances, comme avec ton DbContext.
         }
+
+
 
         public async Task<IActionResult> Index()
         {
