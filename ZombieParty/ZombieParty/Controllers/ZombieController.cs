@@ -92,6 +92,32 @@ namespace ZombieParty.Controllers
             //Si le modèle est valide le zombie est modifié et nous sommes redirigé vers index.
             if (ModelState.IsValid)
             {
+                string webRootPath = _webHostEnvironment.WebRootPath;
+
+                var files = HttpContext.Request.Form.Files;
+
+                if (files.Count > 0)
+                {
+                    string fileName = Guid.NewGuid().ToString();
+
+                    var uploads = Path.Combine(
+                        webRootPath,
+                        AppConstants.ImagePathZombiesCtrl
+                    );
+
+                    var extension =
+                        Path.GetExtension(files[0].FileName);
+
+                    using (var filesStreams = new FileStream(
+                        Path.Combine(uploads, fileName + extension),
+                        FileMode.Create))
+                    {
+                        files[0].CopyTo(filesStreams);
+                    }
+
+                    zombieVM.Zombie.Image = fileName + extension;
+                }
+
                 _baseDonnees.Zombies.Update(zombieVM.Zombie);
                 await _baseDonnees.SaveChangesAsync();
                 TempData["Success"] = $"Zombie {zombieVM.Zombie.Name} has been modified";
