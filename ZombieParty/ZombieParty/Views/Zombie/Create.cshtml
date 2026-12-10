@@ -8,7 +8,15 @@
 <div class="row">
     <div class="col-md-6">
         <div class="row p-3 ">
-            <form asp-action="Create">
+
+            @* <form asp-action="Create"> *@
+            <form asp-action="Create"
+                  method="post"
+                  enctype="multipart/form-data">
+                 @*  Pourquoi enctype? Un formulaire normal permet d'envoyer du texte, des nombres et d'autres valeurs simples.Pour envoyer un fichier, il faut utiliser *@
+                 @* Sans cet attribut, le contrôleur ne recevra pas correctement le fichier. *@
+
+
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group row">
                     <div class="col-4">
@@ -19,6 +27,20 @@
                         <span asp-validation-for="@Model.Zombie.Name" class="text-danger"></span>
                     </div>
                 </div>
+
+
+                @* Ajout Champ Images *@
+                <div class="form-group row">
+                    <div class="col-4">
+                        <label asp-for="@Model.Zombie.Image" class="col-form-label"></label>
+                    </div>
+                    <div class="col-8">
+                        <input type="file" name="files"
+                               class="form-control border-0 shadow" multiple />
+                    </div>
+                </div>
+
+
                 <div class="form-group row">
                    <div class="col-4">
                        <label asp-for="@Model.Zombie.ShortDesc" class="col-form-label"></label>
