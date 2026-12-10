@@ -61,10 +61,17 @@
         </nav>
     </header>
     <div class="container">
-        @if (!string.IsNullOrWhiteSpace(TempData["Success"] as string))
+@*         @if (!string.IsNullOrWhiteSpace(TempData["Success"] as string))
         {
             <div class="alert alert-success">@TempData["Success"]</div>
-        }
+        } *@
+
+
+        @* Ajouter la vue partielle dans _Layout *@
+        <partial name="_Notifications" />   
+
+
+
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
