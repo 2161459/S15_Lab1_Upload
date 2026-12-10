@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using ZombieParty.Models;
 using ZombieParty.Models.Data;
 using ZombieParty.ViewModels;
+using ZombieParty.Utility;
 
 namespace ZombieParty.Controllers
 {
@@ -112,7 +113,10 @@ namespace ZombieParty.Controllers
             {
                 await _baseDonnees.Zombies.AddAsync(zombieVM.Zombie);
                 await _baseDonnees.SaveChangesAsync();
-                TempData["Success"] = $"Zombie {zombieVM.Zombie.Name} added";
+
+                //TempData["Success"] = $"Zombie {zombieVM.Zombie.Name} added";\
+                TempData[AppConstants.Success] = $"Zombie {zombieVM.Zombie.Name} added"; //Le $ devant la chaîne permet d'insérer la valeur d'une variable dans un texte.
+
                 return this.RedirectToAction("Index");
             }
             zombieVM.ZombieTypeSelectList = _baseDonnees.ZombieTypes.Select(t => new SelectListItem
