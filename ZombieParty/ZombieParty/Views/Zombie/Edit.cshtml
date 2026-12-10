@@ -8,7 +8,11 @@
 <div class="row">
     <div class="col-md-6">
         <div class="row p-3 ">
-            <form asp-action="Edit">
+            @* <form asp-action="Edit"> *@
+            <form asp-action="Edit"
+                  method="post"
+                  enctype="multipart/form-data">
+
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group row">
                     <input asp-for="@Model.Zombie.Id" class="form-control" hidden />
@@ -20,6 +24,32 @@
                         <span asp-validation-for="@Model.Zombie.Name" class="text-danger"></span>
                     </div>
                 </div>
+
+                @* Ajout Champ Images *@
+                <div class="form-group row">
+
+                    <div class="col-4">
+                        <label asp-for="Zombie.Image"
+                               class="col-form-label">
+                        </label>
+                    </div>
+
+                    <div class="col-8">
+
+                        <input type="file"
+                               name="files"
+                               onchange="this.nextElementSibling.style.display = 'none'"
+                               class="form-control border-0 shadow"
+                               multiple />
+
+                        <img class="w-100"
+                             src="~/@AppConstants.ImagePathZombies@(string.IsNullOrWhiteSpace(Model.Zombie.Image) ? AppConstants.ImageGeneric : Model.Zombie.Image)" />
+
+                    </div>
+
+                </div>
+
+
                 <div class="form-group row">
                    <div class="col-4">
                        <label asp-for="@Model.Zombie.ShortDesc" class="col-form-label"></label>
